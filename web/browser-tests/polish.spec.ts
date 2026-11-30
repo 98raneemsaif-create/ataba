@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { emptyApi } from './api-fixtures';
+test.beforeEach(async ({ page }) => { await emptyApi(page); });
 
 for (const language of ['en', 'ar'] as const) {
   test(`visual polish: ${language} artwork, reduced motion and empty states`, async ({ page }, testInfo) => {

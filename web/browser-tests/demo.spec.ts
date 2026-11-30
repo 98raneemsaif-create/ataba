@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { emptyApi } from './api-fixtures';
+test.beforeEach(async ({ page }) => { await emptyApi(page); });
 
 for (const language of ['en', 'ar'] as const) {
   for (const role of ['viewer', 'reviewer', 'editor'] as const) {
@@ -6,7 +8,7 @@ for (const language of ['en', 'ar'] as const) {
       const errors: string[] = [];
       page.on('pageerror', error => errors.push(error.message));
       const apiRequests: string[] = [];
-      page.on('request', request => { if (request.resourceType() === 'fetch' || request.resourceType() === 'xhr') apiRequests.push(request.url()); });
+      page.on('request', request => { if (request.resourceType() === 'fetch' || request.resourceType() === 'xhr') apiRequests.push(request.method() + ' ' + new URL(request.url()).pathname); });
       await page.goto('/');
       await page.locator('#display-name').fill('Test Visitor');
       await page.locator(`input[value="${role}"]`).check();
@@ -52,7 +54,7 @@ for (const language of ['en', 'ar'] as const) {
       await page.getByRole('button', { name: /Explore as Viewer|استكشف كمشاهد/ }).click();
       await expect(page.locator('.role-banner')).toContainText(/Viewer|المشاهد/);
       expect(errors).toEqual([]);
-      expect(apiRequests).toEqual([]);
+      expect(apiRequests.every(request => /^GET \/api\/(health|demo\/(runs|policy))$/.test(request))).toBe(true);
     });
   }
 }

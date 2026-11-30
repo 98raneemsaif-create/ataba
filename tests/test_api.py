@@ -231,3 +231,27 @@ def test_no_cloud_or_sdv_execution_at_startup() -> None:
     assert hasattr(svc, "artifacts_root")
     assert not hasattr(svc, "bigquery_client")
     assert not hasattr(svc, "sdv_synthesizer")
+
+@pytest.mark.parametrize("decision", ["APPROVED", "REJECTED", "REVIEW_REQUIRED", "ERROR"])
+def test_detail_explanation_uses_selected_persisted_decision(monkeypatch, decision):
+    service = DemoService()
+    original = service._read_report(service.artifacts_root / FEATURED_RUN_ID)
+    report = {**original, "decision": decision, "reasons": [f"Recorded reason for {decision}"]}
+    monkeypatch.setattr(service, "_read_report", lambda _: report)
+    detail = service.get_run_detail(FEATURED_RUN_ID)
+    assert detail.decision == decision
+    assert detail.reasons == report["reasons"]
+    assert f"Persisted evaluation decision: {decision}." in detail.data_limitation_note
+    assert "below the 0.80" not in detail.data_limitation_note
+    assert "structural integrity checks" not in detail.data_limitation_note
+
+
+def test_detail_missing_reasons_does_not_invent_explanation(monkeypatch):
+    service = DemoService()
+    original = service._read_report(service.artifacts_root / FEATURED_RUN_ID)
+    report = {**original, "reasons": [], "runtime_versions": {}}
+    monkeypatch.setattr(service, "_read_report", lambda _: report)
+    detail = service.get_run_detail(FEATURED_RUN_ID)
+    assert detail.reasons == []
+    assert "no additional cause is inferred" in detail.data_limitation_note
+    assert detail.runtime_versions == {"sdv": "unknown", "rdt": "unknown"}

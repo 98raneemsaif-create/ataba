@@ -295,8 +295,8 @@ class DemoService:
 
         runtime = report.get("runtime_versions", {})
         runtime_versions = {
-            "sdv": str(runtime.get("sdv", "1.17.0")),
-            "rdt": str(runtime.get("rdt", "1.14.0")),
+            "sdv": str(runtime.get("sdv", "unknown")),
+            "rdt": str(runtime.get("rdt", "unknown")),
         }
 
         return RunDetailResponse(
@@ -308,9 +308,9 @@ class DemoService:
             reference_parameters=report.get("reference_parameters", {}),
             reference_hash=str(report.get("reference_hash", "")),
             candidate_content_hash=str(report.get("candidate_content_hash", "")),
-            policy_version=str(report.get("policy_version", "1.0.0")),
+            policy_version=str(report.get("policy_version", "unknown")),
             policy_hash=str(report.get("policy_hash", "")),
-            generator_version=str(report.get("generator_version", "sdv-hma/1.17.0")),
+            generator_version=str(report.get("generator_version", "unknown")),
             runtime_versions=runtime_versions,
             checks=checks,
             metrics=report.get("metrics", {}),
@@ -318,9 +318,9 @@ class DemoService:
             schemas=schemas,
             privacy_disclaimer="NO_PRIVACY_CERTIFICATION. Behavioral exact-match check only; DCR is disabled.",
             data_limitation_note=(
-                "Real local SDV demo artifact. The overall policy decision is REVIEW_REQUIRED "
-                "because order_items statistical fidelity was below the 0.80 threshold. "
-                "Hard structural integrity checks (foreign keys, uniqueness) passed."
+                f"Persisted evaluation decision: {report.get('decision', 'UNKNOWN')}. "
+                "Consult the recorded reasons and checks; no additional cause is inferred. "
+                "This decision is not privacy certification."
             ),
         )
 

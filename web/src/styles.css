@@ -127,3 +127,79 @@ input[type=number] { direction: ltr; }
   .welcome-page .owner-lock { margin-block: 12px; }
   .welcome-page .viewer-shortcut { padding-block: 12px; min-height: 44px; }
 }
+
+/* Phase 3: data presentation within the existing ATABA shell. */
+.data-overview { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.data-overview>* { min-width: 0; }
+.api-failure { display: flex; gap: 16px; justify-content: space-between; align-items: center; padding-block: 12px; color: #c9c4d5; }
+.api-loading { padding: 16px 0; color: #94a3b8; font-size: 13px; }
+.connection-status { color: #45dfa4; margin-bottom: 8px; }
+.evidence-status { display: inline-block; border: 1px solid #c7bfff33; background: #c7bfff12; color: #c7bfff; border-radius: 6px; padding: 4px 8px; font-size: 11px; line-height: 1.65; max-width: 100%; overflow-wrap: anywhere; }
+.status-APPROVED,.status-PASS { color: #45dfa4; border-color: #45dfa444; background: #45dfa40d; }
+.status-REVIEW_REQUIRED { color: #fbbf24; border-color: #fbbf2444; background: #fbbf240d; }
+.status-REJECTED,.status-FAIL { color: #fb7185; border-color: #fb718544; background: #fb71850d; }
+.status-ERROR { color: #7bd0ff; border-color: #7bd0ff55; background: #7bd0ff12; }
+.run-catalog select { margin-block: 8px 12px; max-width: 100%; text-overflow: ellipsis; }
+.run-latest { overflow-wrap: anywhere; }
+.data-overview .metric-value { font-size: 17px; line-height: 1.65; overflow-wrap: anywhere; }
+.decision-reasons { padding-inline-start: 20px; font-size: 13px; color: #c9c4d5; margin-block: 12px 0; }
+.decision-banner { overflow-wrap: anywhere; }
+.fidelity-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; border-bottom: 1px solid #ffffff0a; }
+.fidelity-row:last-of-type { margin-bottom: 12px; }
+.run-metadata dl>div,.evidence-hashes>div,.policy-fields>div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr); gap: 16px; border-bottom: 1px solid #ffffff0a; padding: 10px 0; font-size: 12px; }
+.data-overview dt { color: #94a3b8; }
+.data-overview dd { margin: 0; overflow-wrap: anywhere; }
+.schema-row { margin-top: 12px; color: #c7bfff; font-size: 12px; overflow-wrap: anywhere; }
+.privacy-note h2 { font-size: 16px; margin-bottom: 12px; }
+.privacy-note p { color: #adbbcd; font-size: 13px; }
+.privacy-note p+p { margin-top: 8px; }
+.data-overview .table-scroll { margin-top: 14px; max-width: 100%; }
+.data-overview td { max-width: 320px; overflow-wrap: anywhere; min-width: 100px; }
+.data-overview .table-scroll table { min-width: 540px; }
+.pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 16px; font-size: 12px; }
+.pagination button:disabled { opacity: .4; }
+.evidence-hashes { margin-top: 20px; }
+.hash-value { overflow-wrap: anywhere; color: #94a3b8; margin-top: 16px; font-size: 11px; }
+.policy-mismatch { color: #fbbf24; font-size: 12px; margin-top: 8px; }
+@media(max-width:767px) { .api-failure { align-items: flex-start; flex-direction: column; }.data-overview .metric-value { font-size: 15px; }.table-preview .section-heading>label { width: 100%; }.run-metadata dl>div,.evidence-hashes>div,.policy-fields>div { grid-template-columns: 1fr; gap: 6px; } }
+
+/* Read-only sidebar section destinations preserve the existing mounted views. */
+.section-target { scroll-margin-top: 100px; }
+.section-target:focus-visible { outline: 2px solid #c7bfff; outline-offset: 4px; }
+.sidebar .nav-item.planned { align-items: flex-start; flex-wrap: wrap; }
+.sidebar .nav-item.planned small { flex-basis: 100%; margin-inline-start: 30px; line-height: 1.6; }
+@media(max-width:767px) { .section-target { scroll-margin-top: 84px; } }
+@media(min-width:768px) and (max-width:1050px) { .sidebar .nav-item.planned { flex-wrap: nowrap; } }
+
+/* Guided exploration reuses the selected historical run; no processing UI. */
+.context-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.schema-demo { display: flex; flex-wrap: wrap; gap: 12px; margin-block: 24px 14px; }
+.schema-demo>div { display: flex; align-items: center; gap: 12px; }
+.schema-demo button { display: flex; align-items: center; gap: 8px; padding: 12px; border-radius: 8px; background: #122131; border: 1px solid #ffffff14; min-height: 44px; }
+.schema-demo button[aria-pressed=true],.guided-steps button[aria-pressed=true] { border-color: #8f80fa99; color: #c7bfff; background: #8f80fa12; }
+.schema-edge { color: #7bd0ff; }
+[dir=rtl] .schema-edge { transform: scaleX(-1); }
+.generation-output { padding: 18px; margin-top: 20px; border-radius: 8px; border: 1px solid #ffffff0d; background: #05142440; }
+.generation-output h3 { font-size: 15px; margin-bottom: 12px; }
+.generation-output dl>div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 12px; padding: 10px 0; font-size: 12px; }
+.generation-output dd { overflow-wrap: anywhere; }
+.schema-columns { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin-top: 12px; list-style: none; }
+.schema-columns li { border-radius: 6px; background: #122131; padding: 6px 8px; font-size: 11px; overflow-wrap: anywhere; }
+.guided-steps { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-top: 24px; }
+.guided-steps button { border: 1px solid #ffffff14; border-radius: 8px; padding: 10px; min-height: 44px; font-size: 12px; text-align: start; }
+.guided-explanation { margin-top: 18px; min-height: 128px; }
+.guided-explanation h3 { font-size: 16px; margin-block: 8px; }
+.guided-explanation p,.roadmap-view p { color: #adbbcd; font-size: 13px; line-height: 1.8; }
+.roadmap-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; margin-block: 24px; }
+.roadmap-grid article { padding: 20px; border: 1px solid #ffffff0d; background: #122131; border-radius: 10px; }
+.roadmap-grid .eyebrow { color: #c7bfff; line-height: 1.7; }
+.roadmap-grid h3 { margin-block: 12px 8px; font-size: 16px; }
+.architecture-flow { display: flex; flex-wrap: wrap; gap: 12px; list-style-position: inside; padding: 0; margin-block: 18px; }
+.architecture-flow li { padding: 10px; border-radius: 6px; background: #202a40; font-size: 12px; }
+@media(max-width:767px) {
+ .roadmap-grid { grid-template-columns: 1fr; }
+ .guided-steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .generation-output dl>div { grid-template-columns: 1fr; gap: 6px; }
+ .generation-demo .pagination { flex-wrap: wrap; }
+ .generation-demo .pagination button { min-height: 44px; }
+}
